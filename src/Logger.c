@@ -757,7 +757,7 @@ void Logger_DoAbort(cc_result result, const char* raw_msg, void* ctx) {
 #endif
 	String_InitArray_NT(msg, msgBuffer);
 
-	String_AppendConst(&msg, "ClassiCube crashed." _NL);
+	String_AppendConst(&msg, "ClassiClient crashed." _NL);
 	if (raw_msg) String_Format1(&msg, "Reason: %c" _NL, raw_msg);
 	#ifdef CC_COMMIT_SHA
 	String_AppendConst(&msg, "Commit SHA: " CC_COMMIT_SHA GFX_BACKEND _NL);
@@ -776,7 +776,7 @@ void Logger_DoAbort(cc_result result, const char* raw_msg, void* ctx) {
 	} else if (csCrash) {
 		String_AppendConst(&msg, "The crash may have been caused by ChatSounds plugin.\nYou may want to try completely reinstalling it.\n\n");
 	} else {
-		String_AppendConst(&msg, "Please report this on the ClassiCube forums or Discord.\n\n");
+		String_AppendConst(&msg, "Please report this on the ClassiClient Matrix or Discord.\n\n");
 	}
 	if (ctx) DumpRegisters(ctx);
 
@@ -797,7 +797,7 @@ void Logger_DoAbort(cc_result result, const char* raw_msg, void* ctx) {
 void Logger_FailToStart(const char* raw_msg) {
 	cc_string msg = String_FromReadonly(raw_msg);
 
-	Window_ShowDialog("Failed to start ClassiCube", raw_msg);
+	Window_ShowDialog("Failed to start ClassiClient", raw_msg);
 	LogCrashHeader();
 	Logger_Log(&msg);
 	Process_Exit(1);

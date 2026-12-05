@@ -565,7 +565,7 @@ static void GLBackend_Init(void) {
     String_InitArray_NT(str, strBuffer);
     String_Format2(&str,"Modern OpenGL build requires at least OpenGL 2.0\n" \
                         "Your system only supports OpenGL %i.%i however\n\n" \
-                        "As such ClassiCube will likely perform poorly or not work\n" \
+                        "As such ClassiClient will likely perform poorly or not work\n" \
                         "It is recommended you use the Normal OpenGL build instead\n",
                         &major, &minor);
     strBuffer[str.length] = '\0';
