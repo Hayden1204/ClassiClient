@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=ClassiClient
+Exec=ClassiCubeLauncher
+Comment=Sandbox building-block game
+Type=Application
+Icon=io.github.Hayden1204.ClassiClient
+Categories=Game;ActionGame;
+Terminal=false
+StartupWMClass=io.github.Hayden1204.ClassiClient

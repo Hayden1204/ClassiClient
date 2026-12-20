@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<component type="desktop-application">
+  <id>io.github.Hayden1204.ClassiClient</id>
+  <name>ClassiClient</name>
+  <summary>Sandbox building-block game</summary>
+  <developer id="io.github.hayden1204">
+    <name>Hayden1204</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>BSD-3-Clause</project_license>
+  <description>
+    <p>ClassiClient is a custom Minecraft Classic compatible client written in C, based on ClassiCube.</p>
+  </description>
+  <url type="homepage">https://github.com/Hayden1204/ClassiClient</url>
+  <url type="vcs-browser">https://github.com/Hayden1204/ClassiClient</url>
+  <categories>
+    <category>Game</category>
+    <category>ActionGame</category>
+  </categories>
+  <content_rating type="oars-1.1">
+    <content_attribute id="violence-cartoon">moderate</content_attribute>
+    <content_attribute id="social-chat">intense</content_attribute>
+  </content_rating>
+  <launchable type="desktop-id">io.github.Hayden1204.ClassiClient.desktop</launchable>
+  <provides>
+    <binary>ClassiCube</binary>
+  </provides>
+</component>

@@ -1,7 +1,7 @@
 {
-    "id": "net.classicube.flatpak.client",
+    "id": "io.github.Hayden1204.ClassiClient",
     "runtime": "org.gnome.Platform",
-    "runtime-version": "48",
+    "runtime-version": "49",
     "sdk": "org.gnome.Sdk",
     "command": "ClassiCubeLauncher",
     "finish-args": [
@@ -13,49 +13,6 @@
         "--socket=pulseaudio"
     ],
     "modules": [
-        {
-            "name": "SDL3",
-            "buildsystem": "cmake-ninja",
-            "builddir": true,
-            "sources": [
-                {
-                    "type": "git",
-                    "url": "https://github.com/libsdl-org/SDL.git",
-                    "branch": "main"
-                }
-            ],
-            "cleanup": [
-                "/bin/sdl3-config",
-                "/include",
-                "/lib/libSDL3.la",
-                "/lib/libSDL3main.a",
-                "/lib/libSDL3main.la",
-                "/lib/libSDL3_test.a",
-                "/lib/libSDL3_test.la",
-                "/lib/cmake",
-                "/share/aclocal",
-                "/lib/pkgconfig"
-            ],
-            "modules": [
-                {
-                    "name": "libdecor",
-                    "buildsystem": "meson",
-                    "config-opts": [
-                        "-Ddemo=false"
-                    ],
-                    "sources": [
-                        {
-                            "type": "git",
-                            "url": "https://gitlab.freedesktop.org/libdecor/libdecor.git"
-                        }
-                    ],
-                    "cleanup": [
-                        "/include",
-                        "/lib/pkgconfig"
-                    ]
-                }
-            ]
-        },
         {
             "name": "zenity-gtk3",
             "buildsystem": "meson",
@@ -114,21 +71,25 @@
             ]
         },
         {
-            "name": "ClassiCube",
+            "name": "ClassiClient",
             "buildsystem": "simple",
             "build-commands": [
-                "gcc -fno-math-errno src/*.c -o src/ClassiCube -rdynamic -lpthread -lGL -DCC_WIN_BACKEND=CC_WIN_BACKEND_SDL3 -DCC_GFX_BACKEND=CC_GFX_BACKEND_GL2 -DCC_BUILD_FLATPAK -L /app/lib -lSDL3",
-                "install -Dm755 src/ClassiCube -t ${FLATPAK_DEST}/bin",
+                "make linux RELEASE=1 BUILD_SDL3=1 EXTRA_CFLAGS=\"-DCC_BUILD_FLATPAK -DCC_GFX_BACKEND=CC_GFX_BACKEND_GL2\"",
+                "install -Dm755 ClassiCube -t ${FLATPAK_DEST}/bin",
                 "install -Dm755 misc/flatpak/ClassiCubeLauncher -t ${FLATPAK_DEST}/bin",
                 "install -Dm755 misc/flatpak/zenity-wrapper ${FLATPAK_DEST}/bin/zenity",
-                "install -Dm644 misc/flatpak/net.classicube.flatpak.client.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/net.classicube.flatpak.client.svg",
-                "install -Dm644 misc/flatpak/net.classicube.flatpak.client.desktop ${FLATPAK_DEST}/share/applications/net.classicube.flatpak.client.desktop",
-                "install -Dm644 misc/flatpak/net.classicube.flatpak.client.metainfo.xml ${FLATPAK_DEST}/share/metainfo/net.classicube.flatpak.client.metainfo.xml"
+                "install -Dm644 misc/flatpak/net.classicube.flatpak.client.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/io.github.Hayden1204.ClassiClient.svg",
+                "install -Dm644 misc/flatpak/io.github.Hayden1204.ClassiClient.desktop -t ${FLATPAK_DEST}/share/applications",
+                "install -Dm644 misc/flatpak/io.github.Hayden1204.ClassiClient.metainfo.xml -t ${FLATPAK_DEST}/share/metainfo"
             ],
             "sources": [
                 {
-                    "type": "git",
-                    "url": "https://github.com/ClassiCube/ClassiCube.git"
+                    "type": "dir",
+                    "path": "../..",
+                    "skip": [
+                        ".git",
+                        "build"
+                    ]
                 }
             ]
         }
