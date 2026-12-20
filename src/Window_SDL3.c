@@ -30,7 +30,7 @@ static void Window_SDLFail(const char* place) {
 void Window_PreInit(void) {
 	SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD);
 	#ifdef CC_BUILD_FLATPAK
-	SDL_SetHint(SDL_HINT_APP_ID, "net.classicube.flatpak.client");
+	SDL_SetHint(SDL_HINT_APP_ID, "io.github.Hayden1204.ClassiClient");
 	#endif
 	DisplayInfo.CursorVisible = true;
 }
