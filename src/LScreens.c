@@ -249,7 +249,7 @@ static void ChooseModeScreen_Activated(struct LScreen* s_) {
 	LButton_Add(s, &s->btnClassic, 145, 35, "Classic",                        
 				UseModeClassic,    mode_btnClassic);
 	LLabel_Add(s,  &s->lblClassic[0], "&eOnly uses blocks and features from", mode_lblClassic0);
-	LLabel_Add(s,  &s->lblClassic[1], "&ethe original minecraft classic",     mode_lblClassic1);
+	LLabel_Add(s,  &s->lblClassic[1], "&ethe original Minecraft Classic",     mode_lblClassic1);
 
 	if (s->firstTime) {
 		LLabel_Add(s,  &s->lblHelp, "&eClick &fEnhanced &eif you're not sure which mode to choose.", mode_lblHelp);
@@ -1329,7 +1329,7 @@ static void ServersScreen_ReloadServers(struct ServersScreen* s) {
 
 static void ServersScreen_AddWidgets(struct ServersScreen* s) {
 	LInput_Add(s,  &s->iptSearch, 370, "Search servers..",               srv_iptSearch);
-	LInput_Add(s,  &s->iptHash,   475, "classicube.net/server/play/...", srv_iptHash);
+	LInput_Add(s,  &s->iptHash,   475, "golem.sad.ovh/play/...", srv_iptHash);
 
 	LButton_Add(s, &s->btnBack,    110, 30, "Back",    
 				SwitchToMain,          srv_btnBack);
@@ -1480,7 +1480,7 @@ static void SettingsScreen_DPIScaling(struct LCheckbox* w) {
 #if defined CC_BUILD_WIN
 	DisplayInfo.DPIScaling = w->value;
 	Options_SetBool(OPT_DPI_SCALING, w->value);
-	Window_ShowDialog("Restart required", "You must restart ClassiCube before display scaling takes effect");
+	Window_ShowDialog("Restart required", "You must restart ClassiClient before display scaling takes effect");
 #else
 	Window_ShowDialog("Restart required", "Display scaling is currently only supported on Windows");
 #endif
