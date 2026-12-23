@@ -45,13 +45,13 @@ Just click 'OK' to the dialog menu that appears when you start the launcher.
 Run the ClassiClient executable, then click Singleplayer at the main menu.
 
 **Multiplayer mode**
-Run the ClassiClient executable. You can connect to LAN/locally hosted servers, and classicube.net servers if you have a [ClassiCube account](https://www.classicube.net/).
+Run the ClassiClient executable. You can connect to LAN/locally hosted servers, and classicube.net servers if you have a [golem account](https://golem.sad.ovh/).
 
 #### *Stuck on OpenGL 1.1?*
 The most common reason for being stuck on OpenGL 1.1 is non-working GPU drivers - so if possible, you should try either installing or updating the drivers for your GPU.
 
 Otherwise:
-* On Windows, you can still run the OpenGL build of ClassiCube anyways. <br> 
+* On Windows, you can still run the OpenGL build of ClassiClient anyways. <br> 
 (You can still try using the MESA software renderer from [here](http://download.qt.io/development_releases/prebuilt/llvmpipe/windows/) for slightly better performance though)
 * On other operating systems, you will have to [compile the game yourself](#Compiling). <br> 
 Don't forget to add `-DCC_BUILD_GL11` to the compilation command line so that the compiled game supports OpenGL 1.1.
