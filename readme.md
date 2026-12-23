@@ -1,15 +1,15 @@
-ClassiCube is a custom Minecraft Classic compatible client written in C from scratch.<br>
+ClassiClient is a custom Minecraft Classic compatible client written in C.<br>
 
-You can **download ClassiCube** [here](https://www.classicube.net/download/) and the very latest builds [here](https://www.classicube.net/nightlies/).
+You can **download ClassiClient** [here](https://github.com/Hayden1204/ClassiClient/releases).
 
 > [!IMPORTANT]
-**ClassiCube is not affiliated with (or supported by) Mojang AB, Minecraft, or Microsoft in any way.** <br><br>
-**ClassiCube is not trying to replicate modern Minecraft.**<br>
-**It will never support survival, Minecraft accounts, or modern Minecraft servers.**
+**ClassiClient is not affiliated with (or supported by) Mojang AB, Minecraft, Microsoft or ClassiCube in any way.** <br><br>
+**ClassiClient is not trying to replicate modern Minecraft.**<br>
+**It will never support Minecraft accounts or modern Minecraft servers.**
 
-# What ClassiCube is
+# What ClassiClient is
 
-ClassiCube aims to replicate the 2009 Minecraft Classic client while offering **optional** enhancements to improve gameplay. ClassiCube can run on [many systems](#supported-systems), including desktop, web, mobile, and even some consoles.
+ClassiClient aims to replicate the 2009 Minecraft Classic client while offering **optional** enhancements to improve gameplay. ClassiClient can run on [many systems](#supported-systems), including desktop, web, mobile, and even some consoles.
 <details>
 <summary><b>Features (click to expand)</b></summary>
 
@@ -30,22 +30,22 @@ ClassiCube aims to replicate the 2009 Minecraft Classic client while offering **
 
 # We need your help
 
-ClassiCube strives to replicate the original Minecraft Classic experience by **strictly adhering to [clean room](https://en.wikipedia.org/wiki/Clean_room_design) reverse engineering approach**.
+ClassiClient strives to replicate the original Minecraft Classic experience by **strictly adhering to [clean room](https://en.wikipedia.org/wiki/Clean_room_design) reverse engineering approach**.
 
-If you're interested in documenting or verifying the behaviour of the original Minecraft Classic, please get in contact on the [ClassiCube Discord](https://classicube.net/discord)
+If you're interested in documenting or verifying the behaviour of the original Minecraft Classic, please get in contact on the [ClassiClient Discord](https://discord.gg/YkrH6SSZhX)
 
 
 # How to play
-Initially, you will need to run ClassiCube.exe to download the required assets from minecraft.net and classicube.net.<br>
+Initially, you will need to run the ClassiClient executable to download the required assets from minecraft.net and classicube.net.<br>
 Just click 'OK' to the dialog menu that appears when you start the launcher.
 
 > **Note:** When running from within VirtualBox, disable Mouse Integration, otherwise the in-game camera won't work properly.
 
 **Singleplayer mode**
-Run ClassiCube.exe, then click Singleplayer at the main menu.
+Run the ClassiClient executable, then click Singleplayer at the main menu.
 
 **Multiplayer mode**
-Run ClassiCube.exe. You can connect to LAN/locally hosted servers, and classicube.net servers if you have a [ClassiCube account](https://www.classicube.net/).
+Run the ClassiClient executable. You can connect to LAN/locally hosted servers, and classicube.net servers if you have a [ClassiCube account](https://www.classicube.net/).
 
 #### *Stuck on OpenGL 1.1?*
 The most common reason for being stuck on OpenGL 1.1 is non-working GPU drivers - so if possible, you should try either installing or updating the drivers for your GPU.
@@ -58,7 +58,7 @@ Don't forget to add `-DCC_BUILD_GL11` to the compilation command line so that th
 
 # Supported systems
 
-ClassiCube runs on:
+ClassiClient runs on:
 * Windows - 95 and later
 * macOS - 10.5 or later (can be compiled for 10.3/10.4 though)
 * Linux - needs `libopenal`
@@ -94,13 +94,13 @@ And also runs on:
 * PS3 - unfinished, rendering issues (can [download from here](https://www.classicube.net/download/ps3))
 * PS2 - unfinished, major rendering and **stability issues** (can [download from here](https://www.classicube.net/download/ps2))
 * PS1 - unfinished, major rendering and **stability issues** (can [download from here](https://www.classicube.net/download/ps1))
-* Xbox 360 - unfinished, major rendering and **stability issues** (can [download from here](https://www.classicube.net/download/360))
+* Xbox 360 - completely unfinished, **broken on real hardware** (can [download from here](https://www.classicube.net/download/360))
 * Xbox - unfinished, rendering issues (can [download from here](https://www.classicube.net/download/xbox))
 * Symbian (S60 3rd Edition FP1 and later) - unfinished, but usable
 
 # Compiling 
 
-*Note: The instructions below automatically compile ClassiCube with the recommended defaults for the platform. <br>
+*Note: The instructions below automatically compile ClassiClient with the recommended defaults for the platform. <br>
 If you (not recommended) want to override the defaults (e.g. to compile OpenGL build on Windows), see [here](doc/overriding-defaults.md) for details.*
 
 ## Compiling - Windows
@@ -113,26 +113,26 @@ If you get a `The Windows SDK version 5.1 was not found` compilation error, [see
 
 ##### Using Visual Studio (command line)
 1. Use 'Developer Tools for Visual Studio' from Start Menu
-2. Navigate to the directory with ClassiCube's source code
+2. Navigate to the directory with ClassiClient's source code
 3. Run `cl.exe src\*.c third_party\bearssl\*.c /link user32.lib gdi32.lib winmm.lib dbghelp.lib shell32.lib comdlg32.lib /out:ClassiCube.exe`
 
 ##### Using MinGW-w64
 Assuming that you used the installer from https://sourceforge.net/projects/mingw-w64/ :
 1. Install MinGW-W64
 2. Use either *Run Terminal* from Start Menu or run *mingw-w64.bat* in the installation folder
-3. Navigate to the directory with ClassiCube's source code
+3. Navigate to the directory with ClassiClient's source code
 4. Run either:
-    * `make PLAT=windows` - produces a simple non-optimised executable, easier to debug
-    * `make PLAT=windows release` - produces an optimised executable, harder to debug
+    * `make windows` - produces a simple non-optimised executable, easier to debug
+    * `make windows RELEASE=1` - produces an optimised executable, harder to debug
 
 ##### Using MinGW
 Assuming that you used the installer from https://osdn.net/projects/mingw/ :
 1. Install MinGW. You need mingw32-base-bin and msys-base-bin packages.
 2. Run *msys.bat* in the *C:\MinGW\msys\1.0* folder.
-3. Navigate to the directory with ClassiCube's source code
+3. Navigate to the directory with ClassiClient's source code
 4. Run either:
-    * `make PLAT=windows` - produces a simple non-optimised executable, easier to debug
-    * `make PLAT=windows release` - produces an optimised executable, harder to debug
+    * `make windows` - produces a simple non-optimised executable, easier to debug
+    * `make windows RELEASE=1` - produces an optimised executable, harder to debug
 
 ##### Using TCC (Tiny C Compiler)
 Setting up TCC:
@@ -161,27 +161,27 @@ Compiling with Watcom:
 1. Install X11, XInput2, and OpenGL development libraries if necessary. <br>
 For Ubuntu, these are the `libx11-dev`, `libxi-dev` and `libgl1-mesa-dev` packages
 2. Run either:
-    * `make PLAT=linux` - produces a simple non-optimised executable, easier to debug
-    * `make PLAT=linux release` - produces an optimised executable, harder to debug
+    * `make linux` - produces a simple non-optimised executable, easier to debug
+    * `make linux RELEASE=1` - produces an optimised executable, harder to debug
 
 ##### Cross compiling for Windows (32 bit):
 1. Install MinGW-w64 if necessary. (Ubuntu: `gcc-mingw-w64` package)
-2. Run ```make PLAT=windows CC=i686-w64-mingw32-gcc```
+2. Run ```make windows CC=i686-w64-mingw32-gcc```
 
 ##### Cross compiling for Windows (64 bit):
 1. Install MinGW-w64 if necessary. (Ubuntu: `gcc-mingw-w64` package)
-2. Run ```make PLAT=windows CC=x86_64-w64-mingw32-gcc```
+2. Run ```make windows CC=x86_64-w64-mingw32-gcc```
 
 ##### Raspberry Pi
 Although the regular linux compiliation flags will work fine, to take full advantage of the hardware:
 
-```make PLAT=rpi```
+```make rpi```
 
 ## Compiling - macOS
 1. Install a C compiler if necessary. The easiest way of obtaining one is by installing **Xcode**.
 2. Run either:
-    * `make PLAT=darwin` - produces a simple non-optimised executable, easier to debug
-    * `make PLAT=darwin release` - produces an optimised executable, harder to debug
+    * `make darwin` - produces a simple non-optimised executable, easier to debug
+    * `make darwin RELEASE=1` - produces an optimised executable, harder to debug
 
 ##### Using Xcode GUI
 
@@ -190,7 +190,7 @@ Although the regular linux compiliation flags will work fine, to take full advan
 
 ## Compiling - for Android
 
-NOTE: If you are distributing a modified version, **please change the package ID from `com.classicube.android.client` to something else** - otherwise Android users won't be able to have both ClassiCube and your modified version installed at the same time on their Android device
+NOTE: If you are distributing a modified version, **please change the package ID from `com.classiclient.android.client` to something else** - otherwise Android users won't be able to have both ClassiCube and your modified version installed at the same time on their Android device
 
 ##### Using Android Studio GUI
 
@@ -204,7 +204,7 @@ Run `gradlew` in `misc/android` folder (TODO explain more detailed)
 
 iOS version will have issues as it's incomplete and only tested in iOS Simulator
 
-NOTE: If you are distributing a modified version, **please change the bundle ID from `com.classicube.ios.client` to something else** - otherwise iOS users won't be able to have both ClassiCube and your modified version installed at the same time on their iOS device
+NOTE: If you are distributing a modified version, **please change the bundle ID from `com.classiclient.ios.client` to something else** - otherwise iOS users won't be able to have both ClassiClient and your modified version installed at the same time on their iOS device
 
 ##### Using Xcode GUI
 
@@ -219,8 +219,8 @@ NOTE: If you are distributing a modified version, **please change the bundle ID 
 
 1. Install emscripten if necessary.
 2. Run either:
-    * `make PLAT=web` - produces simple non-optimised output, easier to debug
-    * `make PLAT=web release` - produces optimised output, harder to debug
+    * `make web` - produces simple non-optimised output, easier to debug
+    * `make web RELEASE=1` - produces optimised output, harder to debug
 
 The generated javascript file has some issues. [See here for how to fix](doc/compile-fixes.md#webclient-patches)
 
@@ -236,45 +236,45 @@ All console ports need assistance from someone experienced with homebrew develop
 
 #### Switch
 
-Run `make PLAT=switch`. You'll need [libnx](https://github.com/switchbrew/libnx) and [mesa](https://github.com/devkitPro/mesa)
+Run `make switch`. You'll need [libnx](https://github.com/switchbrew/libnx) and [mesa](https://github.com/devkitPro/mesa)
 
 **NOTE: It is highly recommended that you install the precompiled devkitpro packages from [here](https://devkitpro.org/wiki/Getting_Started) - you need the `switch-dev` group and the `switch-mesa switch-glm` packages)**
 
 #### Wii U
 
-Run `make PLAT=wiiu`. You'll need [wut](https://github.com/devkitPro/wut/)
+Run `make wiiu`. You'll need [wut](https://github.com/devkitPro/wut/)
 
 **NOTE: It is highly recommended that you install the precompiled devkitpro packages from [here](https://devkitpro.org/wiki/Getting_Started) - you need the `wiiu-dev` group)**
 
 #### 3DS
 
-Run `make PLAT=3ds`. You'll need [libctru](https://github.com/devkitPro/libctru)
+Run `make 3ds`. You'll need [libctru](https://github.com/devkitPro/libctru)
 
 **NOTE: It is highly recommended that you install the precompiled devkitpro packages from [here](https://devkitpro.org/wiki/Getting_Started) - you need the `3ds-dev` group)**
 
 #### Wii
 
-Run `make PLAT=wii`. You'll need [libogc](https://github.com/devkitPro/libogc)
+Run `make wii`. You'll need [libogc](https://github.com/devkitPro/libogc)
 
 **NOTE: It is highly recommended that you install the precompiled devkitpro packages from [here](https://devkitpro.org/wiki/Getting_Started) - you need the `wii-dev` group)**
 
 #### GameCube
 
-Run `make PLAT=gamecube`. You'll need [libogc2](https://github.com/extremscorner/libogc2)
+Run `make gamecube`. You'll need [libogc2](https://github.com/extremscorner/libogc2)
 
 **NOTE: It is highly recommended that you install the precompiled libogc2 packages from [here](https://github.com/extremscorner/pacman-packages#readme) - you need the `gamecube-dev` group)**
 
 #### Nintendo DS/DSi
 
-Run `make PLAT=ds`. You'll need [BlocksDS](https://github.com/blocksds/sdk)
+Run `make ds`. You'll need [BlocksDS](https://github.com/blocksds/sdk)
 
 #### Nintendo 64
 
-Run `make PLAT=n64`. You'll need the preview branch of [libdragon](https://github.com/DragonMinded/libdragon/tree/preview)
+Run `make n64`. You'll need the preview branch of [libdragon](https://github.com/DragonMinded/libdragon/tree/preview)
 
 #### GBA
 
-Run `make PLAT=gba`. You'll need [libgba](https://github.com/devkitPro/libgba)
+Run `make gba`. You'll need [libgba](https://github.com/devkitPro/libgba)
 
 **NOTE: It is highly recommended that you install the precompiled devkitpro packages from [here](https://devkitpro.org/wiki/Getting_Started) - you need the `gba-dev` group)**
 
@@ -288,25 +288,25 @@ Run `make PLAT=gba`. You'll need [libgba](https://github.com/devkitPro/libgba)
 
 #### PlayStation Vita
 
-Run `make PLAT=vita`. You'll need [vitasdk](https://vitasdk.org/)
+Run `make vita`. You'll need [vitasdk](https://vitasdk.org/)
 
 #### PlayStation Portable
 
-Run `make PLAT=psp`. You'll need [pspsdk](https://github.com/pspdev/pspsdk)
+Run `make psp`. You'll need [pspsdk](https://github.com/pspdev/pspsdk)
 
 **NOTE: It is recommended that you install the precompiled pspsdk version from [here](https://github.com/pspdev/pspdev/releases)**
 
 #### PlayStation 3
 
-Run `make PLAT=ps3`. You'll need [PSL1GHT](https://github.com/ps3dev/PSL1GHT)
+Run `make ps3`. You'll need [PSL1GHT](https://github.com/ps3dev/PSL1GHT)
 
 #### PlayStation 2
 
-Run `make PLAT=ps2`. You'll need [ps2sdk](https://github.com/ps2dev/ps2sdk)
+Run `make ps2`. You'll need [ps2sdk](https://github.com/ps2dev/ps2sdk)
 
 #### PlayStation 1
 
-Run `make PLAT=ps1`. You'll need [PSn00bSDK](https://github.com/Lameguy64/PSn00bSDK/)
+Run `make ps1`. You'll need [PSn00bSDK](https://github.com/Lameguy64/PSn00bSDK/)
 
 </details>
 
@@ -316,11 +316,11 @@ Run `make PLAT=ps1`. You'll need [PSn00bSDK](https://github.com/Lameguy64/PSn00b
 
 #### Xbox 360
 
-Run `make PLAT=360`. You'll need [libxenon](https://github.com/Free60Project/libxenon)
+Run `make 360`. You'll need [libxenon](https://github.com/Free60Project/libxenon)
 
 #### Xbox (original)
 
-Run `make PLAT=xbox`. You'll need [nxdk](https://github.com/XboxDev/nxdk)
+Run `make xbox`. You'll need [nxdk](https://github.com/XboxDev/nxdk)
 
 </details>
 
@@ -332,15 +332,15 @@ Run `make PLAT=xbox`. You'll need [nxdk](https://github.com/XboxDev/nxdk)
 
 #### Dreamcast
 
-Run `make PLAT=dreamcast`. You'll need [KallistiOS](https://github.com/KallistiOS/KallistiOS)
+Run `make dreamcast`. You'll need [KallistiOS](https://github.com/KallistiOS/KallistiOS)
 
 #### Saturn
 
-Run `make PLAT=saturn`. You'll need [libyaul](https://github.com/yaul-org/libyaul)
+Run `make saturn`. You'll need [libyaul](https://github.com/yaul-org/libyaul)
 
 #### 32x
 
-Run `make PLAT=32x`.
+Run `make 32x`.
 
 **NOTE: The 32x port has terrible performance and is unusable in practice.**
 
@@ -356,71 +356,71 @@ Run `make PLAT=32x`.
 
 1. Install `gmake`, `libxi`, `libexecinfo`, `openssl` and `openal-soft` packages if needed
 2. Run either:
-    * `gmake PLAT=freebsd` - produces a simple non-optimised executable, easier to debug
-    * `gmake PLAT=freebsd release` - produces an optimised executable, harder to debug
+    * `gmake freebsd` - produces a simple non-optimised executable, easier to debug
+    * `gmake freebsd RELEASE=1` - produces an optimised executable, harder to debug
 
 #### OpenBSD
 
 1. Install `gmake`, `libexecinfo`, `openssl` and `openal` packages if needed
 2. Run either:
-    * `gmake PLAT=openbsd` - produces a simple non-optimised executable, easier to debug
-    * `gmake PLAT=openbsd release` - produces an optimised executable, harder to debug
+    * `gmake openbsd` - produces a simple non-optimised executable, easier to debug
+    * `gmake openbsd RELEASE=1` - produces an optimised executable, harder to debug
 
 #### NetBSD
 
 1. Install `gmake`, `libexecinfo`, `openssl` and `openal-soft` packages if needed
 2. Run either:
-    * `gmake PLAT=netbsd` - produces a simple non-optimised executable, easier to debug
-    * `gmake PLAT=netbsd release` - produces an optimised executable, harder to debug
+    * `gmake netbsd` - produces a simple non-optimised executable, easier to debug
+    * `gmake netbsd RELEASE=1` - produces an optimised executable, harder to debug
 
 #### DragonflyBSD
 
 1. Install `gmake`, `libxi`, `libexecinfo`, `openssl` and `openal-soft` packages if needed
 2. Run either:
-    * `gmake PLAT=dragonfly` - produces a simple non-optimised executable, easier to debug
-    * `gmake PLAT=dragonfly release` - produces an optimised executable, harder to debug
+    * `gmake dragonfly` - produces a simple non-optimised executable, easier to debug
+    * `gmake dragonfly RELEASE=1` - produces an optimised executable, harder to debug
 
 #### Solaris
 
 1. Install required packages if needed
 2. Run either:
-    * `make PLAT=sunos` - produces a simple non-optimised executable, easier to debug
-    * `make PLAT=sunos release` - produces an optimised executable, harder to debug
+    * `make sunos` - produces a simple non-optimised executable, easier to debug
+    * `make sunos RELEASE=1` - produces an optimised executable, harder to debug
 
 #### Haiku
 
 1. Install `gcc`, `haiku_devel`, `openal_devel` packages if needed
 2. Run either:
-    * `make PLAT=haiku` - produces a simple non-optimised executable, easier to debug
-    * `make PLAT=haiku release` - produces an optimised executable, harder to debug
+    * `make haiku` - produces a simple non-optimised executable, easier to debug
+    * `make haiku RELEASE=1` - produces an optimised executable, harder to debug
 
 #### BeOS
 
 1. Install a C compiler
 2. Run either:
-    * `make PLAT=beos` - produces a simple non-optimised executable, easier to debug
-    * `make PLAT=beos release` - produces an optimised executable, harder to debug
+    * `make beos` - produces a simple non-optimised executable, easier to debug
+    * `make beos RELEASE=1` - produces an optimised executable, harder to debug
 
 #### IRIX
 
 1. Install required packages if needed
 2. Run either:
-    * `make PLAT=irix` - produces a simple non-optimised executable, easier to debug
-    * `make PLAT=irix release` - produces an optimised executable, harder to debug
+    * `make irix` - produces a simple non-optimised executable, easier to debug
+    * `make irix RELEASE=1` - produces an optimised executable, harder to debug
 
 #### SerenityOS
 
 1. Install SDL2 port if needed
 2. Run either:
-    * `make PLAT=serenityos` - produces a simple non-optimised executable, easier to debug
-    * `make PLAT=serenityos release` - produces an optimised executable, harder to debug
+    * `make serenityos` - produces a simple non-optimised executable, easier to debug
+    * `make serenityos RELEASE=1` - produces an optimised executable, harder to debug
 
 #### Classic Mac OS
 
 1. Install Retro68
 2. Run either
-    * ```make PLAT=macclassic_68k``` (For a M68k build)
-    * ```make PLAT=macclassic_ppc``` (For a PPC build)
+    * ```make macclassic_68k``` (For a M68k build)
+    * ```make macclassic_ppc``` (For a PPC build)
 
 The PowerPC build will usually perform much better
 
@@ -435,7 +435,7 @@ The PowerPC build will usually perform much better
 3. Add the following symbolic links in ```/usr/lib/i386-linux-gnu/``` to account for old toolchain versions:
     * ```libmpfr.so.1``` -> ```libmpfr.so```
     * ```libgmp.so.3``` -> ```libgmp.so```
-4. Run ```make PLAT=wince```
+4. Run ```make wince```
 
 #### Other systems
 
@@ -447,7 +447,7 @@ You'll have to write the necessary code. You should read `portability.md` in doc
 
 Functions and variables in .h files are mostly documented.
 
-Further information (e.g. style) for ClassiCube's source code can be found in the doc and misc folders.
+Further information (e.g. style) for ClassiClient's source code can be found in the doc and misc folders.
 
 #### Known compilation errors
 
@@ -501,10 +501,10 @@ Further information (e.g. style) for ClassiCube's source code can be found in th
 * [PCSX2](https://github.com/PCSX2/pcsx2) - Emulator used to test PS2 port
 * [PSn00bSDK](https://github.com/Lameguy64/PSn00bSDK/) - Backend for PS1
 * [duckstation](https://github.com/stenzek/duckstation) - Emulator used to test PS1 port
-* [xsdk](https://github.com/xenosworks/xsdk) - Backend for Xbox 360
-* [Xenia-Edge](https://github.com/has207/xenia-edge) - Emulator used to test Xbox 360 port
+* [libxenon](https://github.com/Free60Project/libxenon) - Backend for Xbox 360
 * [nxdk](https://github.com/XboxDev/nxdk) - Backend for Xbox
 * [xemu](https://github.com/xemu-project/xemu) - Emulator used to test Xbox port
+* [cxbx-reloaded](https://github.com/Cxbx-Reloaded/Cxbx-Reloaded) - Emulator used to test Xbox port
 * [KallistiOS](https://github.com/KallistiOS/KallistiOS) - Backend for Dreamcast
 * [flycast](https://github.com/flyinghead/flycast) - Emulator used to test Dreamcast port
 * [libyaul](https://github.com/yaul-org/libyaul) - Backend for Saturn
@@ -513,7 +513,7 @@ Further information (e.g. style) for ClassiCube's source code can be found in th
 </details>
 
 ## Sound Credits
-ClassiCube uses sounds from [Freesound.org](https://freesound.org)<br>
+ClassiClient uses sounds from [Freesound.org](https://freesound.org)<br>
 Full credits are listed in [doc/sound-credits.md](doc/sound-credits.md)
 
 
